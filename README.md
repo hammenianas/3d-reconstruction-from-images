@@ -20,8 +20,7 @@ completed in May 2026. We investigated two approaches to multi-view 3D reconstru
 
 This repository focuses on the relative-orientation pipeline. The absolute-orientation
 method and the Android application developed during the project are documented in
-the [team project report](docs/report_fr.pdf) (in French, abridged version without
-the individual experience reflections).
+the [team project report](docs/report_fr.pdf) in French
 
 ## My contribution
 
@@ -54,10 +53,9 @@ flowchart TD
    coordinates in a common reference frame.
 4. **Incremental registration.** A Perspective-n-Point (PnP) algorithm with RANSAC
    estimates additional camera poses from existing 2D–3D correspondences.
-5. **Optimization.** In the November 2026 revision included here, bundle adjustment
-   refines camera poses and point positions through nonlinear least squares,
-   minimizing image reprojection errors.
-6. **Export.** RGB values are estimated from image observations, and the points
+5. **Optimization.** Bundle adjustment jointly refines camera poses and 3D point
+   positions through nonlinear least squares, minimizing reprojection errors.
+7. **Export.** RGB values are estimated from image observations, and the points
    are exported to PLY files for visualization.
 
 The matching strategy supports exhaustive pairing and a fixed neighbourhood of
@@ -127,14 +125,12 @@ The example reconstruction uses 23 downscaled pyramid photographs (1200 × 1600 
 | Points after filtering | 4,724 |
 | Mean reprojection error | 0.522 px |
 
-These values are from the supplied example.
 Reprojection error is expressed in image pixels and differs from the metric
 distance errors in the original experiment.
 
 ### Reproducibility check
 
-The same 23-image sample was run twice during preparation of this repository, with
-and without bundle adjustment, using the default matching and camera settings.
+The reconstruction pipeline was evaluated with and without bundle adjustment using the same dataset and identical camera and matching parameters.
 
 | Configuration | Registered cameras | 3D points | Mean reprojection error |
 |---|---:|---:|---:|
@@ -222,14 +218,14 @@ requirements.txt        Python dependencies
 - Feature-based reconstruction produces sparse point clouds.
 - A known distance is required to recover metric scale.
 
-## Credits 
+## Project Team
 
-**IMT Atlantique engineering project, 2025–2026**
+**IMT Atlantique — Engineering project, 2025–2026**
 
-Original project team: Anas Hammeni, Mohamed-Amine Faris, Youssef Oubari,
-Houssem El Euch and Yasser Dioua. Academic supervisor: Noël Servagent.
+- Anas Hammeni
+- Mohamed-Amine Faris
+- Youssef Oubari
+- Houssem El Euch
+- Yasser Dioua
 
-The report and original reconstruction examples come from the collective
-project. The report retains the original authors and scientific content.
-The implementation includes bundle adjustment as a subsequent improvement
- to the original reconstruction pipeline.
+Academic supervisor: Noël Servagent.
